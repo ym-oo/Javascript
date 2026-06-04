@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Mini Apps - 25 Projects</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: white; text-align: center; margin-bottom: 10px; font-size: 2.5rem; }
+        .subtitle { color: rgba(255,255,255,0.9); text-align: center; margin-bottom: 40px; font-size: 1.2rem; }
+        .stats { text-align: center; color: white; margin-bottom: 30px; }
+        .stats span { background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px; margin: 0 5px; }
+        .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .app-card {
+            background: white; border-radius: 12px; padding: 15px; text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; color: #333; display: block;
+        }
+        .app-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .app-number { background: #667eea; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold; }
+        .app-name { font-weight: 600; font-size: 1rem; }
+        footer { text-align: center; color: white; margin-top: 40px; opacity: 0.8; }
+        a { text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📁 JavaScript Mini Applications</h1>
+        <p class="subtitle">25 interactive web apps built with HTML, CSS, and JavaScript</p>
+        <div class="stats">
+            <span>🎯 25 Projects</span>
+            <span>⚡ Vanilla JS</span>
+            <span>📱 Responsive</span>
+        </div>
+        <div class="apps-grid" id="appGrid"></div>
+        <footer>
+            <p>📂 Each card opens a live demo | 🔗 View source code on <a href="https://github.com/ym-oo/Javascript" style="color:white; text-decoration:underline;">GitHub</a></p>
+        </footer>
+    </div>
+    <script>
+        const apps = [
+            { num: 1, name: "Accordion", folder: "l1accordion" },
+            { num: 2, name: "Scroll Progress", folder: "l2scrollprogess" },
+            { num: 3, name: "Progress Bar", folder: "l3progressbar" },
+            { num: 4, name: "Slider", folder: "l4slider" },
+            { num: 5, name: "Modal Box", folder: "l5modalbox" },
+            { num: 6, name: "Modal Box v2", folder: "l6modalbox" },
+            { num: 7, name: "Tabs", folder: "l7tabs" },
+            { num: 8, name: "Filter", folder: "l8filter" },
+            { num: 9, name: "Gallery Slider", folder: "l9galleryslider" },
+            { num: 10, name: "To-Do List", folder: "l10todolist" },
+            { num: 11, name: "Pricing Card", folder: "l11pricingcardbox" },
+            { num: 12, name: "Email Box", folder: "l12emailbox" },
+            { num: 13, name: "Image Box", folder: "l13imagebox" },
+            { num: 14, name: "Click Position", folder: "l14clickposition" },
+            { num: 15, name: "Verifying Image", folder: "l15verifyingimagebox" },
+            { num: 16, name: "Visa Card", folder: "l16visacard" },
+            { num: 17, name: "Text Effect", folder: "l17texteffect" },
+            { num: 18, name: "Audio Player", folder: "l18audioplayer" },
+            { num: 19, name: "Video Player", folder: "l19videoplayer" },
+            { num: 20, name: "Calendar", folder: "l20calendar" },
+            { num: 21, name: "Number Guess Voice", folder: "l21numberguesswithvoicecommand" },
+            { num: 22, name: "Timeline", folder: "l22timeline" },
+            { num: 23, name: "Sidebar", folder: "l23sidebar" },
+            { num: 24, name: "Drag Shortcut", folder: "l24dragshortcut" },
+            { num: 25, name: "Text Editor", folder: "l25texteditor" }
+        ];
+        const grid = document.getElementById('appGrid');
+        apps.forEach(app => {
+            const card = document.createElement('a');
+            card.href = `./${app.folder}/`;
+            card.className = 'app-card';
+            card.innerHTML = `<div class="app-number">${app.num}</div><div class="app-name">${app.name}</div>`;
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
